@@ -1,0 +1,70 @@
+/* Apple-inspired clean dark theme */
+:root{
+  --bg:#0f1113;
+  --surface:#0b0c0d;
+  --panel:#121418;
+  --muted:#9aa6b2;
+  --text:#e9f0f6;
+  --accent:#0ea5a2;
+  --accent-2:#6ee7b7;
+  --glass: rgba(255,255,255,0.04);
+  --card:#0b0f13;
+}
+*{box-sizing:border-box}
+body{background:linear-gradient(180deg,var(--bg),#070809);color:var(--text);font-family:Inter, system-ui, -apple-system, -webkit-system-font, sans-serif;margin:0}
+.page{max-width:1150px;margin:28px auto;padding:28px}
+
+/* Hero */
+.hero{padding:28px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 10px 30px rgba(2,6,23,0.6);margin-bottom:26px}
+.hero-inner{display:flex;justify-content:space-between;align-items:center}
+.brand h1{font-size:28px;margin:0;color:#f6f0ea}
+.brand .tag{color:var(--muted);margin-top:6px}
+.controls{display:flex;gap:12px;align-items:center}
+.controls input{width:420px;padding:12px;border-radius:12px;border:none;background:var(--glass);color:var(--text);outline:none}
+.btn{border:none;padding:10px 14px;border-radius:10px;cursor:pointer;background:transparent;color:var(--text)}
+.btn.large{padding:12px 18px}
+.btn.primary{background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#041a18;font-weight:600;box-shadow: 0 6px 16px rgba(14,165,162,0.12)}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.content{ }
+.sidebar{ }
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(2,6,23,0.5);}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.card .title{font-weight:700;font-size:16px}
+.card .meta{color:var(--muted);font-size:13px}
+.card .body{margin-top:12px;color:#c9d7e3}
+.card-actions{display:flex;gap:10px;margin-top:14px}
+.btn.danger{background:#ff6b6b;color:#fff}
+
+/* Sidebar panels */
+.panel{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.panel h3{margin-top:0}
+.form-actions{display:flex;gap:10px;margin-top:12px}
+input, textarea{width:100%;padding:12px;border-radius:8px;border:none;background:#060607;color:var(--text);resize:none}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,6,7,0.6);visibility:hidden;opacity:0;transition:opacity .18s ease}
+.modal[aria-hidden='false']{visibility:visible;opacity:1}
+.modal-panel{width:540px;background:linear-gradient(180deg,#0b0e10,#0a0d0f);padding:24px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);position:relative}
+.modal-panel .close{position:absolute;right:12px;top:10px;background:transparent;border:none;color:var(--muted);font-size:22px}
+.modal h3{margin-top:0}
+.modal textarea{min-height:90px}
+
+/* Responsive */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .controls input{width:180px}
+}
+
+/* Subtle transitions */
+.btn, input, textarea{transition:all .14s ease}
+.btn:hover{transform:translateY(-1px)}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(2,6,23,0.6)}
+
+/* small text */
+.muted{color:var(--muted)}
